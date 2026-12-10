@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>豆花貓彩色電子雞 • DOUHUA PET</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- CAT-EAR TAMAGOTCHI DEVICE -->
+    <div class="device-wrap">
+      <div class="cat-ears" aria-hidden="true">
+        <div class="ear ear-left"></div>
+        <div class="ear ear-right"></div>
+      </div>
+
+      <div class="shell">
+        <div class="shell-header">
+          <div class="brand-pill">🐾 豆花電子雞</div>
+          <div class="mini-badges">
+            <span class="badge-chip" id="stageBadge">幼貓豆花</span>
+            <span class="badge-chip" id="xpBadge">★ XP 0</span>
+          </div>
+        </div>
+
+        <div class="bezel">
+          <!-- Top Icon Row (0..3) -->
+          <div class="icon-bar top">
+            <button class="menu-icon selected" data-idx="0">🍖 餵食</button>
+            <button class="menu-icon" data-idx="1">✨ 梳毛</button>
+            <button class="menu-icon" data-idx="2" id="iconClean">🧹 鏟砂</button>
+            <button class="menu-icon" data-idx="3">🎮 遊戲</button>
+          </div>
+
+          <!-- 160x160 Crisp Pixel LCD Screen -->
+          <div class="screen-frame">
+            <canvas id="gameCanvas" width="160" height="160"></canvas>
+
+            <!-- In-LCD Popup Menu Overlay -->
+            <div class="lcd-overlay" id="lcdOverlay">
+              <div class="overlay-head">
+                <span class="overlay-title" id="overlayTitle">選單</span>
+                <button class="overlay-close" id="overlayClose">✕ 返回</button>
+              </div>
+              <div class="overlay-body" id="overlayBody"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Icon Row (4..7) -->
+          <div class="icon-bar bottom">
+            <button class="menu-icon" data-idx="4">🎁 佈置</button>
+            <button class="menu-icon" data-idx="5" id="iconCare">🌙 照護</button>
+            <button class="menu-icon" data-idx="6">📖 圖鑑</button>
+            <button class="menu-icon" data-idx="7">⚙ 設定</button>
+          </div>
+        </div>
+
+        <!-- 3 Classic Physical Buttons -->
+        <div class="controls-row">
+          <div class="tama-btn-col">
+            <button class="tama-btn btn-a" id="btnA" aria-label="向左選擇">◀</button>
+            <span class="btn-hint" id="hintA">A 選擇</span>
+          </div>
+          <div class="tama-btn-col mid">
+            <button class="tama-btn btn-b" id="btnB" aria-label="確認動作">●</button>
+            <span class="btn-hint" id="hintB">B 確認</span>
+          </div>
+          <div class="tama-btn-col">
+            <button class="tama-btn btn-c" id="btnC" aria-label="返回或右移">▶</button>
+            <span class="btn-hint" id="hintC">C 返回</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Live Stat HUD below Device -->
+    <div class="quick-hud">
+      <div class="hud-pill">
+        <div class="hud-top"><span>🍖飽足</span><span id="valHunger">85</span></div>
+        <div class="hud-bar"><div class="hud-fill" id="barHunger" style="width:85%;background:#F6AD55;"></div></div>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-top"><span>💛滿足</span><span id="valMood">85</span></div>
+        <div class="hud-bar"><div class="hud-fill" id="barMood" style="width:85%;background:#F687B3;"></div></div>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-top"><span>✨清潔</span><span id="valClean">90</span></div>
+        <div class="hud-bar"><div class="hud-fill" id="barClean" style="width:90%;background:#63B3ED;"></div></div>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-top"><span>💤體力</span><span id="valEnergy">95</span></div>
+        <div class="hud-bar"><div class="hud-fill" id="barEnergy" style="width:95%;background:#9F7AEA;"></div></div>
+      </div>
+    </div>
+
+    <div class="tip-line" id="tipLine">
+      💡 直接點螢幕就能摸摸豆花貓！按 <b>A / B / C</b> 或直接點功能鍵照護她～
+    </div>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="items.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
